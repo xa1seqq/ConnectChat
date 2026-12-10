@@ -2724,3 +2724,106 @@ body.dark-theme .reply-draft-bar { background:#261832; color:#f5effa; }
 @keyframes messageFlash { 0%,100% { box-shadow:none; } 35% { box-shadow:0 0 0 4px rgba(145,88,190,.28); } }
 .peer-status-message { display:block; font-size:11px; color:#95899f; margin-top:2px; max-width:32vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .chat-status-row { display:flex; align-items:center; gap:5px; min-height:15px; }
+
+
+/* ===== Final responsive polish ===== */
+.brand-logo {
+    filter: brightness(0) saturate(100%) invert(18%) sepia(32%) saturate(2020%) hue-rotate(244deg) brightness(82%) contrast(96%);
+}
+body.dark-theme .brand-logo { filter: none; }
+
+.mobile-back-button {
+    display: none;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 12px;
+    background: #f0e8f7;
+    color: #7136a8;
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+}
+body.dark-theme .mobile-back-button { background: #352944; color: #ead9fa; }
+
+.details { overflow-y: auto; }
+.details .detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    line-height: 1.4;
+    border-bottom: 1px solid #f1ebf5;
+}
+body.dark-theme .details .detail-item { border-color: #383044; }
+
+@media (max-width: 700px) {
+    html, body { width: 100%; height: 100%; overflow: hidden; }
+    .app { position: relative; display: block; width: 100%; height: 100dvh; min-height: 0; overflow: hidden; }
+    .sidebar {
+        display: flex;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        min-width: 0;
+        height: 100%;
+        border: 0;
+        z-index: 2;
+    }
+    .brand { justify-content: flex-start; padding: 14px 18px; gap: 10px; font-size: 19px; }
+    .brand-logo { width: 42px; height: 42px; }
+    .brand span, .search, .section-title, .chat-info, .profile-info, .profile form { display: flex; }
+    .search { display: block; padding: 0 16px 12px; }
+    .chat-section-heading { padding: 0 16px 10px 0; }
+    .section-title { display: block; }
+    .chat-list { padding: 0 10px 10px; }
+    .chat-item { justify-content: flex-start; padding: 11px 12px; }
+    .chat-info { display: flex; }
+    .profile { justify-content: flex-start; padding: 12px 14px; }
+    .profile .avatar { display: flex; }
+    .profile-info { display: flex; }
+    .profile form { display: block; }
+    .chat { display: none; }
+    .app.chat-open .sidebar { display: none; }
+    .app.chat-open .chat {
+        display: flex;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        z-index: 3;
+    }
+    .mobile-back-button { display: inline-flex; align-items: center; justify-content: center; }
+    .chat-header { height: 66px; min-height: 66px; padding: 0 10px; gap: 8px; }
+    .chat-header .avatar { width: 36px; height: 36px; min-width: 36px; }
+    .chat-header-info { min-width: 0; overflow: hidden; }
+    .chat-header h3 { max-width: 42vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+    .chat-header .chat-status-row, .chat-header .peer-status-message { max-width: 44vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .header-actions { gap: 6px; }
+    .theme-toggle { width: 48px; height: 30px; }
+    .theme-toggle-circle { width: 24px; height: 24px; }
+    body.dark-theme .theme-toggle-circle { transform: translateX(18px); }
+    .clear-chat-button { max-width: 90px; padding: 7px; font-size: 10px; }
+    .messages { padding: 14px 10px; gap: 10px; }
+    .message { max-width: 88%; }
+    .bubble { padding: 10px 12px; font-size: 14px; }
+    .input-area { padding: 9px 8px calc(9px + env(safe-area-inset-bottom)); gap: 6px; }
+    .input-area input[type="text"] { min-height: 42px; padding: 10px; font-size: 16px; }
+    .icon-button, .send-button { width: 38px; height: 40px; min-width: 38px; border-radius: 11px; }
+    .attachment-preview { padding: 8px 10px; }
+    .profile-modal { padding: 12px; }
+    .profile-modal-card { max-height: 90dvh; overflow-y: auto; padding: 20px; }
+    .message-actions { opacity: 1; }
+}
+@media (max-width: 380px) {
+    .brand { padding-inline: 14px; }
+    .chat-header { gap: 5px; }
+    .chat-header h3 { max-width: 36vw; }
+    .header-actions { gap: 4px; }
+    .theme-toggle { width: 42px; }
+    body.dark-theme .theme-toggle-circle { transform: translateX(12px); }
+    .clear-chat-button { max-width: 72px; }
+    .input-area { gap: 4px; }
+    .icon-button, .send-button { width: 34px; min-width: 34px; }
+}
