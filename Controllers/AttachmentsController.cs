@@ -112,6 +112,19 @@ public class AttachmentsController : ControllerBase
                 SentAtUtc = DateTime.UtcNow
             };
 
+            var recipientIds = await _db.ChatParticipants
+                .Where(p => p.ChatId == chatId && p.UserId != userId)
+                .Select(p => p.UserId)
+                .ToListAsync();
+
+            foreach (int recipientId in recipientIds)
+            {
+                message.Receipts.Add(new MessageReceipt
+                {
+                    UserId = recipientId
+                });
+            }
+
             var attachment = new Attachment
             {
                 OriginalFileName = Path.GetFileName(file.FileName),
@@ -136,7 +149,8 @@ public class AttachmentsController : ControllerBase
                 SenderId = userId,
                 SenderName = User.Identity?.Name ?? "Пользователь",
                 Text = "",
-                SentAtUtc = message.SentAtUtc,
+                SentAtUtc = DateTime.SpecifyKind(message.SentAtUtc, DateTimeKind.Utc),
+                RecipientCount = recipientIds.Count,
 
                 Attachments = new List<AttachmentDto>
                 {
