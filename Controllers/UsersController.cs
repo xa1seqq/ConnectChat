@@ -37,7 +37,17 @@ public class UsersController : ControllerBase
             .OrderBy(u => u.Username)
             .Select(u => new { u.Id, Username = u.Username, u.ProfileImagePath, u.StatusMessage, u.LastSeenAtUtc })
             .ToListAsync();
-        return Ok(users.Select(u => new { u.Id, u.Username, u.ProfileImagePath, u.StatusMessage, u.LastSeenAtUtc, IsOnline = _presence.IsOnline(u.Id) }));
+        return Ok(users.Select(u => new
+        {
+            u.Id,
+            u.Username,
+            u.ProfileImagePath,
+            u.StatusMessage,
+            LastSeenAtUtc = u.LastSeenAtUtc.HasValue
+                ? DateTime.SpecifyKind(u.LastSeenAtUtc.Value, DateTimeKind.Utc)
+                : (DateTime?)null,
+            IsOnline = _presence.IsOnline(u.Id)
+        }));
     }
 
     [HttpGet("me")]
@@ -47,7 +57,18 @@ public class UsersController : ControllerBase
         var user = await _db.Users.Where(u => u.Id == id)
             .Select(u => new { u.Id, u.Username, u.ProfileImagePath, u.StatusMessage, u.CreatedAtUtc, u.LastSeenAtUtc })
             .FirstOrDefaultAsync();
-        return user == null ? NotFound() : Ok(user);
+        if (user == null) return NotFound();
+        return Ok(new
+        {
+            user.Id,
+            user.Username,
+            user.ProfileImagePath,
+            user.StatusMessage,
+            user.CreatedAtUtc,
+            LastSeenAtUtc = user.LastSeenAtUtc.HasValue
+                ? DateTime.SpecifyKind(user.LastSeenAtUtc.Value, DateTimeKind.Utc)
+                : (DateTime?)null
+        });
     }
 
     [HttpPut("me")]
