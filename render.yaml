@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: connectchat
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ASPNETCORE_URLS
+        value: http://0.0.0.0:10000
+      - key: CONNECTCHAT_DATA_DIR
+        value: /var/data
+    disk:
+      name: connectchat-data
+      mountPath: /var/data
+      sizeGB: 1
