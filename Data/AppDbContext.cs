@@ -1,4 +1,3 @@
-
 using ConnectChat.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -59,6 +58,9 @@ public class AppDbContext : DbContext
 
         modelBuilder.Entity<Message>()
             .HasIndex(m => new { m.ChatId, m.SentAtUtc });
+
+        modelBuilder.Entity<Message>()
+            .HasIndex(m => m.ReplyToMessageId);
 
         modelBuilder.Entity<Attachment>()
             .HasOne(a => a.Message)
