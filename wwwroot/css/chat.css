@@ -2827,3 +2827,69 @@ body.dark-theme .details .detail-item { border-color: #383044; }
     .input-area { gap: 4px; }
     .icon-button, .send-button { width: 34px; min-width: 34px; }
 }
+
+
+/* ===== Исправление ширины голосовой панели на телефонах ===== */
+@media (max-width: 700px) {
+    .voice-recorder-panel {
+        display: block;
+        align-self: stretch;
+        width: calc(100% - 16px);
+        min-width: 0;
+        max-width: none;
+        margin: 8px;
+        padding: 12px;
+        box-sizing: border-box;
+    }
+
+    .voice-recorder-main {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        gap: 12px;
+        margin: 0;
+    }
+
+    .voice-recorder-info {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .voice-recorder-meta {
+        flex-wrap: wrap;
+        gap: 6px;
+        font-size: 13px;
+    }
+
+    .voice-waveform,
+    .voice-preview-host,
+    .voice-recorder-panel .voice-player {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .voice-cancel-button {
+        width: 44px;
+        height: 44px;
+        flex: 0 0 44px;
+    }
+}
+
+@media (max-width: 380px) {
+    .voice-recorder-panel {
+        width: calc(100% - 12px);
+        margin: 6px;
+        padding: 10px;
+    }
+
+    .voice-recorder-main {
+        gap: 8px;
+    }
+
+    .voice-cancel-button {
+        width: 44px;
+        height: 44px;
+        flex-basis: 44px;
+    }
+}
