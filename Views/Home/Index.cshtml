@@ -1,0 +1,245 @@
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConnectChat</title>
+    <link rel="stylesheet" href="/css/chat.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+             <img src="/images/logo.png" alt="ConnectChat" class="brand-logo">
+             <span>ConnectChat</span>
+        </div>
+
+        <div class="search">
+            <input id="chatSearch"
+                   type="text"
+                   placeholder="Поиск чатов...">
+        </div>
+
+        <div class="chat-section-heading">
+            <div class="section-title">МОИ ЧАТЫ</div>
+            <button type="button" id="newChatButton" class="new-chat-button" title="Новый личный чат">＋</button>
+        </div>
+        <div id="usersPanel" class="users-panel" hidden>
+            <div class="users-panel-title">Новый личный чат</div>
+            <div id="usersList" class="users-list"></div>
+        </div>
+
+        <div class="chat-list" id="chatList">
+            <p class="loading-chats">Загрузка чатов...</p>
+        </div>
+
+        <div class="profile">
+            <div class="avatar orange" id="myProfileAvatar">Я</div>
+
+            <div class="profile-info">
+                <strong id="profileName">Мой профиль</strong>
+                <span>В сети</span>
+            </div>
+
+            <button type="button" id="profileButton" class="profile-open-button" title="Настройки профиля">Профиль</button>
+            <form asp-controller="Account"
+                  asp-action="Logout"
+                  method="post">
+                @Html.AntiForgeryToken()
+                <button type="submit"
+                        class="logout-button"
+                        title="Выйти">
+                    Выйти
+                </button>
+            </form>
+        </div>
+
+    </aside>
+
+    <main class="chat">
+
+        <header class="chat-header">
+
+            <div class="avatar purple" id="headerAvatar">C</div>
+
+            <div class="chat-header-info">
+    <h3 id="chatName">Выберите чат</h3>
+
+    <span class="chat-status-row"><span id="chatMembers">ConnectChat</span><span id="headerPresenceDot" class="presence-dot header-presence-dot" aria-label="Статус в сети"></span></span>
+    <small id="peerStatusMessage" class="peer-status-message"></small>
+
+    <span id="typingIndicator"
+          class="typing-indicator"
+          hidden
+          aria-live="polite">
+    </span>
+</div>
+
+<div class="header-actions">
+    <button class="theme-toggle"
+        id="themeToggle"
+        type="button"
+        aria-label="Переключить тему"
+        aria-pressed="false">
+    <span class="theme-toggle-circle">
+        <span id="themeIcon">☀️</span>
+    </span>
+</button>
+
+    <button class="clear-chat-button" id="clearChatButton" type="button" hidden title="Очистить историю чата">Очистить чат</button>
+</div>
+
+        </header>
+
+        <div class="messages" id="messages">
+            <div class="date-divider">
+                Выберите чат, чтобы начать общение
+            </div>
+        </div>
+
+
+<div class="attachment-preview" id="attachmentPreview" hidden>
+    <div class="attachment-preview-content">
+        <img id="previewImage" src="" alt="Предпросмотр">
+
+        <div class="attachment-preview-info">
+            <strong id="previewFileName"></strong>
+            <span id="previewFileSize"></span>
+        </div>
+    </div>
+
+    <button type="button"
+            class="preview-remove"
+            id="removeAttachment"
+            title="Убрать файл"
+            aria-label="Убрать файл">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2"
+             stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+    </button>
+</div>
+        
+
+<div class="input-area">
+    <label class="icon-button attachment-button"
+           for="fileInput"
+           title="Прикрепить файл"
+           aria-label="Прикрепить файл">
+
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+            <path d="m21.4 11.1-8.5 8.5a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/>
+        </svg>
+    </label>
+
+    <input type="file"
+           id="fileInput"
+           accept=".jpg,.jpeg,.png,.gif,.webp,.pdf,.txt,.doc,.docx,.xls,.xlsx,.zip"
+           hidden>
+
+    <input type="text"
+           id="messageInput"
+           placeholder="Напишите сообщение..."
+           autocomplete="off">
+
+    
+<button class="icon-button"
+        id="recordButton"
+        type="button"
+        title="Записать голосовое сообщение"
+        aria-label="Записать голосовое сообщение"
+        aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="2" width="6" height="12" rx="3"/>
+        <path d="M5 10a7 7 0 0 0 14 0"/>
+        <path d="M12 17v5M8 22h8"/>
+    </svg>
+</button>
+
+
+    <button class="send-button"
+            id="sendButton"
+            type="button"
+            aria-label="Отправить сообщение"
+            title="Отправить">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 2 11 13"/>
+            <path d="m22 2-7 20-4-9-9-4Z"/>
+        </svg>
+    </button>
+</div>
+
+    </main>
+
+    <aside class="details">
+
+        <div class="details-avatar">C</div>
+
+        <h3>ConnectChat</h3>
+
+        <span class="details-status">Учебный проект</span>
+
+        <div class="details-line"></div>
+
+        <h4>Возможности</h4>
+
+        <div class="detail-item">💬 Сообщения</div>
+        <div class="detail-item">📎 Отправка файлов</div>
+        <div class="detail-item">🎙 Голосовые сообщения</div>
+        <div class="detail-item">👥 Групповые чаты</div>
+
+        <div class="server-status">
+            <span class="online-dot"></span>
+            Сервер подключается
+        </div>
+
+    </aside>
+
+</div>
+
+<div class="profile-modal" id="profileModal" hidden>
+    <section class="profile-modal-card" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+        <div class="profile-modal-heading"><h2 id="profileModalTitle">Мой профиль</h2><button type="button" id="profileClose" aria-label="Закрыть">×</button></div>
+        <div class="profile-avatar-editor">
+            <img id="profileAvatarPreview" alt="Фото профиля" hidden>
+            <label for="profileAvatarInput" class="avatar-upload-label">Изменить фотографию</label>
+            <input id="profileAvatarInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        </div>
+        <label class="profile-form-label">Имя пользователя<input id="profileUsernameInput" maxlength="30" minlength="3"></label>
+        <label class="profile-form-label">Статус<input id="profileStatusInput" maxlength="120" placeholder="Чем занимаетесь?"></label>
+        <button type="button" id="profileSave" class="profile-save-button">Сохранить изменения</button>
+    </section>
+</div>
+
+<script>
+    window.currentUsername = @Html.Raw(
+        System.Text.Json.JsonSerializer.Serialize(User.Identity?.Name ?? "")
+    );
+
+    window.currentUserId = @Html.Raw(
+        System.Text.Json.JsonSerializer.Serialize(
+            User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value
+        )
+    );
+</script>
+
+<script src="/lib/signalr/signalr.min.js"></script>
+<script src="/js/chat.js"></script>
+
+</body>
+</html>

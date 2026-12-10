@@ -1,0 +1,67 @@
+
+@model ConnectChat.ViewModels.LoginViewModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — ConnectChat</title>
+    <link rel="stylesheet" href="/css/register.css">
+</head>
+<body>
+
+<div class="register-background">
+    <main class="register-container">
+
+        <div class="register-logo">
+            <img src="/images/logo.png" alt="ConnectChat">
+        </div>
+
+        <h1>ConnectChat</h1>
+        <p class="subtitle">Общайтесь без границ</p>
+
+        <section class="register-card">
+            <h2>С возвращением!</h2>
+            <p class="description">Войдите в свой аккаунт</p>
+
+            <form asp-controller="Account" asp-action="Login" method="post">
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(false, "", new { @class = "validation-summary" })
+
+                <label asp-for="Username">Имя пользователя</label>
+                <div class="input-wrap">
+                    <span class="input-icon">👤</span>
+                    <input asp-for="Username" placeholder="Введите ваше имя" required>
+                </div>
+
+                <label asp-for="Password">Пароль</label>
+                <div class="input-wrap">
+                    <span class="input-icon">🔒</span>
+                    <input asp-for="Password" type="password"
+                           placeholder="Введите пароль" required>
+                </div>
+
+                <button type="submit" class="register-button">
+                    Войти
+                </button>
+            </form>
+
+            <div class="divider"></div>
+
+            <p class="login-link">
+                Нет аккаунта?
+                <a href="/Account/Register">Зарегистрироваться</a>
+            </p>
+        </section>
+
+        <footer>ConnectChat © 2026</footer>
+    </main>
+</div>
+
+</body>
+</html>

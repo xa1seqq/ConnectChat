@@ -1,0 +1,73 @@
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация — ConnectChat</title>
+    <link rel="stylesheet" href="/css/register.css">
+</head>
+<body>
+
+<div class="register-background">
+    <main class="register-container">
+
+        <div class="register-logo">
+            <img src="/images/logo.png" alt="ConnectChat">
+        </div>
+
+        <h1>ConnectChat</h1>
+        <p class="subtitle">Общайтесь без границ</p>
+
+        <section class="register-card">
+            <h2>Создать аккаунт</h2>
+            <p class="description">Присоединяйтесь к ConnectChat</p>
+
+            <form method="post" action="/Account/Register">
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(false, "", new { @class = "validation-summary" })
+
+                <label for="username">Имя пользователя</label>
+                <div class="input-wrap">
+                    <span class="input-icon">👤</span>
+                    <input type="text" id="username" name="username"
+                           placeholder="Введите ваше имя" required>
+                </div>
+
+                <label for="password">Пароль</label>
+                <div class="input-wrap">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" id="password" name="password"
+                           placeholder="Придумайте пароль" minlength="6" required>
+                </div>
+
+                <label for="confirmPassword">Повторите пароль</label>
+                <div class="input-wrap">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" id="confirmPassword" name="confirmPassword"
+                           placeholder="Повторите пароль" minlength="6" required>
+                </div>
+
+                <button type="submit" class="register-button">
+                    Создать аккаунт
+                </button>
+            </form>
+
+            <div class="divider"></div>
+
+            <p class="login-link">
+                Уже есть аккаунт?
+                <a href="/Account/Login">Войти</a>
+            </p>
+        </section>
+
+        <footer>ConnectChat © 2026</footer>
+    </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+
+@{
+    ViewData["Title"] = "Профиль";
+}
+
+<div class="container mt-5">
+    <h2>Добро пожаловать в ConnectChat!</h2>
+
+    <p>
+        Вы вошли как:
+        <strong>@User.Identity?.Name</strong>
+    </p>
+
+    <p>Авторизация прошла успешно.</p>
+
+    <form asp-controller="Account"
+          asp-action="Logout"
+          method="post">
+
+        <button type="submit" class="btn btn-danger">
+            Выйти из аккаунта
+        </button>
+    </form>
+</div>
