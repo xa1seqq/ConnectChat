@@ -1,0 +1,28 @@
+# Build output
+bin/
+obj/
+
+# Runtime data
+ConnectChat.db
+ConnectChat.db-shm
+ConnectChat.db-wal
+*.db
+*.db-shm
+*.db-wal
+uploads/
+avatars/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+
+# IDE
+.vs/
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
