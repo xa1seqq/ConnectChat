@@ -105,6 +105,11 @@ public class ChatHub : Hub
 
         messages.Reverse();
 
+        // SQLite materializes DateTime values as Unspecified. Restore UTC
+        // semantics before JSON serialization so browsers do not shift the time.
+        foreach (var message in messages)
+            message.SentAtUtc = DateTime.SpecifyKind(message.SentAtUtc, DateTimeKind.Utc);
+
         return messages;
     }
 
