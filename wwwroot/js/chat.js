@@ -196,23 +196,12 @@ function closeImageViewer() {
 }
 
 
-function updateMessageStatus(data) {
-    const message = messages.querySelector(
-        `.message[data-message-id="${data.messageId}"]`
-    );
-
-    if (!message) return;
-
-    const status = message.querySelector(".message-status");
-
-    if (!status) return;
-
-    const delivered = Number(data.deliveredCount || 0);
-    const read = Number(data.readCount || 0);
-    const total = Number(data.recipientCount || 0);
+function applyMessageStatus(status, deliveredCount, readCount, recipientCount) {
+    const delivered = Number(deliveredCount || 0);
+    const read = Number(readCount || 0);
+    const total = Number(recipientCount || 0);
 
     status.classList.remove("delivered", "read");
-
     if (total > 0 && read >= total) {
         status.textContent = "✓✓";
         status.classList.add("read");
@@ -222,6 +211,24 @@ function updateMessageStatus(data) {
     } else {
         status.textContent = "✓";
     }
+}
+
+function updateMessageStatus(data) {
+    const messageId = data.messageId ?? data.MessageId;
+    const message = messages.querySelector(
+        `.message[data-message-id="${messageId}"]`
+    );
+    if (!message) return;
+
+    const status = message.querySelector(".message-status");
+    if (!status) return;
+
+    applyMessageStatus(
+        status,
+        data.deliveredCount ?? data.DeliveredCount,
+        data.readCount ?? data.ReadCount,
+        data.recipientCount ?? data.RecipientCount
+    );
 }
 
 let toastTimer = null;
@@ -261,7 +268,7 @@ function restoreMessagesLayout() {
 function showMessage(item) {
     restoreMessagesLayout();
     messages.querySelector(".chat-empty-state")?.remove();
-    const messageDate = new Date(item.sentAtUtc);
+    const messageDate = parseUtcDate(item.sentAtUtc);
 
     if (Number.isNaN(messageDate.getTime())) {
         console.error("Некорректная дата:", item.sentAtUtc);
@@ -419,7 +426,12 @@ message.dataset.messageId = item.id;
 if (Number(item.senderId) === currentUserId) {
     const status = document.createElement("span");
     status.className = "message-status";
-    status.textContent = "✓";
+    applyMessageStatus(
+        status,
+        item.deliveredCount ?? item.DeliveredCount,
+        item.readCount ?? item.ReadCount,
+        item.recipientCount ?? item.RecipientCount
+    );
 
     time.appendChild(status);
 }
@@ -553,13 +565,24 @@ function setReplyDraft(item) {
 }
 function clearReplyDraft() { replyDraft = null; document.getElementById("replyDraftBar")?.remove(); }
 
+function parseUtcDate(value) {
+    if (!value) return null;
+    // Older SQLite rows may be serialized without the trailing Z.
+    const normalized = typeof value === "string" && !/(Z|[+-]\\d{2}:?\\d{2})$/i.test(value)
+        ? value + "Z"
+        : value;
+    const date = new Date(normalized);
+    return Number.isNaN(date.getTime()) ? null : date;
+}
+
 function formatLastSeen(value) {
-    if (!value) return "давно не был(а) в сети";
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return "давно не был(а) в сети";
+    const date = parseUtcDate(value);
+    if (!date) return "давно не был(а) в сети";
     const now = new Date();
-    if (date.toDateString() === now.toDateString()) return `был(а) в сети сегодня в ${date.toLocaleTimeString("ru-RU", {hour:"2-digit", minute:"2-digit"})}`;
-    return `был(а) в сети ${date.toLocaleDateString("ru-RU", {day:"numeric", month:"long"})}`;
+    if (date.toDateString() === now.toDateString()) {
+        return `был(а) в сети сегодня в ${date.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })}`;
+    }
+    return `был(а) в сети ${date.toLocaleDateString("ru-RU", { day: "numeric", month: "long" })}`;
 }
 function updatePresenceUI(data) {
     const id = Number(data.userId);
@@ -796,6 +819,7 @@ async function loadChats() {
 
 // ===== ВЫБОР ЧАТА =====
 async function selectChat(chat, button) {
+    document.querySelector(".app")?.classList.add("chat-open");
     if (voicePanel && !voicePanel.hidden) {
         cancelVoiceDraft();
     }
@@ -1816,7 +1840,19 @@ if (profileButton && profileModal) {
             showToast("Профиль обновлён");
             profileModal.hidden = true;
             if (connection && connection.state !== signalR.HubConnectionState.Disconnected) await connection.stop();
-            await startChat();
+            await 
+// Mobile navigation: return from the conversation to the chat list.
+const mobileBackButton = document.createElement("button");
+mobileBackButton.type = "button";
+mobileBackButton.className = "mobile-back-button";
+mobileBackButton.setAttribute("aria-label", "К списку чатов");
+mobileBackButton.textContent = "‹";
+mobileBackButton.addEventListener("click", () => {
+    document.querySelector(".app")?.classList.remove("chat-open");
+});
+document.querySelector(".chat-header")?.prepend(mobileBackButton);
+
+startChat();
         } catch(e) { showToast(e.message || "Не удалось сохранить профиль", "error"); }
         finally { profileSave.disabled = false; }
     });
