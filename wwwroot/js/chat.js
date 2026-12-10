@@ -568,7 +568,7 @@ function clearReplyDraft() { replyDraft = null; document.getElementById("replyDr
 function parseUtcDate(value) {
     if (!value) return null;
     // Older SQLite rows may be serialized without the trailing Z.
-    const normalized = typeof value === "string" && !/(Z|[+-]\\d{2}:?\\d{2})$/i.test(value)
+    const normalized = typeof value === "string" && !/(Z|[+-]\d{2}:?\d{2})$/i.test(value)
         ? value + "Z"
         : value;
     const date = new Date(normalized);
