@@ -101,13 +101,13 @@ namespace Connectchat.Migrations
                     b.Property<int>("ChatId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("SenderId")
+                    b.Property<bool>("IsEdited")
                         .HasColumnType("INTEGER");
 
                     b.Property<int?>("ReplyToMessageId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<bool>("IsEdited")
+                    b.Property<int>("SenderId")
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("SentAtUtc")
@@ -118,9 +118,9 @@ namespace Connectchat.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("SenderId");
-
                     b.HasIndex("ReplyToMessageId");
+
+                    b.HasIndex("SenderId");
 
                     b.HasIndex("ChatId", "SentAtUtc");
 
@@ -167,16 +167,16 @@ namespace Connectchat.Migrations
                     b.Property<DateTime?>("LastSeenAtUtc")
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("StatusMessage")
-                        .HasMaxLength(300)
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<string>("ProfileImagePath")
                         .HasMaxLength(500)
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("PasswordHash")
-                        .IsRequired()
+                    b.Property<string>("StatusMessage")
+                        .HasMaxLength(300)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Username")
