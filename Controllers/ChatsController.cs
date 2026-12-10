@@ -54,7 +54,21 @@ public class ChatsController : ControllerBase
                     : null
             })
             .ToListAsync();
-        var result = chats.Select(c => new { c.Id, c.Name, c.Type, c.CreatedAtUtc, c.ParticipantCount, c.OtherUserId, c.OtherUserAvatar, c.OtherUserStatus, c.OtherUserLastSeen, IsOnline = c.OtherUserId.HasValue && _presence.IsOnline(c.OtherUserId.Value) });
+        var result = chats.Select(c => new
+        {
+            c.Id,
+            c.Name,
+            c.Type,
+            c.CreatedAtUtc,
+            c.ParticipantCount,
+            c.OtherUserId,
+            c.OtherUserAvatar,
+            c.OtherUserStatus,
+            OtherUserLastSeen = c.OtherUserLastSeen.HasValue
+                ? DateTime.SpecifyKind(c.OtherUserLastSeen.Value, DateTimeKind.Utc)
+                : (DateTime?)null,
+            IsOnline = c.OtherUserId.HasValue && _presence.IsOnline(c.OtherUserId.Value)
+        });
 
         return Ok(result);
     }
