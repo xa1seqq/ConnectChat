@@ -1,6 +1,11 @@
 name: Create EF Core migration
 
 on:
+  push:
+    branches:
+      - free-hosting
+    paths:
+      - ".github/workflows/create-ef-migration.yml"
   workflow_dispatch:
 
 permissions:
