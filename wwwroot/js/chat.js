@@ -1840,19 +1840,7 @@ if (profileButton && profileModal) {
             showToast("Профиль обновлён");
             profileModal.hidden = true;
             if (connection && connection.state !== signalR.HubConnectionState.Disconnected) await connection.stop();
-            await 
-// Mobile navigation: return from the conversation to the chat list.
-const mobileBackButton = document.createElement("button");
-mobileBackButton.type = "button";
-mobileBackButton.className = "mobile-back-button";
-mobileBackButton.setAttribute("aria-label", "К списку чатов");
-mobileBackButton.textContent = "‹";
-mobileBackButton.addEventListener("click", () => {
-    document.querySelector(".app")?.classList.remove("chat-open");
-});
-document.querySelector(".chat-header")?.prepend(mobileBackButton);
-
-startChat();
+            await startChat();
         } catch(e) { showToast(e.message || "Не удалось сохранить профиль", "error"); }
         finally { profileSave.disabled = false; }
     });
@@ -2027,5 +2015,16 @@ connection.on("ChatCleared", data => {
         chatList.textContent = "Нет подключения к серверу";
     }
 }
+
+ // Mobile navigation: return from the conversation to the chat list.
+const mobileBackButton = document.createElement("button");
+mobileBackButton.type = "button";
+mobileBackButton.className = "mobile-back-button";
+mobileBackButton.setAttribute("aria-label", "К списку чатов");
+mobileBackButton.textContent = "‹";
+mobileBackButton.addEventListener("click", () => {
+    document.querySelector(".app")?.classList.remove("chat-open");
+});
+document.querySelector(".chat-header")?.prepend(mobileBackButton);
 
 startChat();
