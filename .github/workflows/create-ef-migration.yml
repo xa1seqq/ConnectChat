@@ -1,0 +1,39 @@
+name: Create EF Core migration
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  migration:
+    if: github.ref == 'refs/heads/free-hosting'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout free-hosting
+        uses: actions/checkout@v4
+        with:
+          ref: free-hosting
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Install EF Core tools
+        run: dotnet tool install --global dotnet-ef --version 10.0.15
+
+      - name: Restore project
+        run: dotnet restore Connectchat.csproj
+
+      - name: Generate migration from the actual model
+        run: dotnet ef migrations add SyncPendingModel --project Connectchat.csproj --startup-project Connectchat.csproj --output-dir Migrations
+
+      - name: Commit generated migration and snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Migrations
+          git commit -m "Add migration for pending EF Core model changes"
+          git push origin HEAD:free-hosting
