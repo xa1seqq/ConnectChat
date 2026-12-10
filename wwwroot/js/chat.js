@@ -270,7 +270,7 @@ function showMessage(item) {
     messages.querySelector(".chat-empty-state")?.remove();
     const messageDate = parseUtcDate(item.sentAtUtc);
 
-    if (Number.isNaN(messageDate.getTime())) {
+    if (!messageDate || Number.isNaN(messageDate.getTime())) {
         console.error("Некорректная дата:", item.sentAtUtc);
         return;
     }
